@@ -50,7 +50,7 @@ def find_student(
     """Find a student by roll number, ignoring surrounding whitespace and case."""
     sought_roll_number = roll_number.strip().casefold()
     for record in records:
-        if str(record["roll_number"]).casefold() == sought_roll_number:
+        if str(record["roll_number"]).strip().casefold() == sought_roll_number:
             return record
     return None
 

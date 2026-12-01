@@ -54,6 +54,10 @@ class FindStudentTests(unittest.TestCase):
     def test_finds_roll_number_without_case_or_whitespace_sensitivity(self):
         self.assertEqual(find_student(self.records, " cs-01 "), self.records[0])
 
+    def test_ignores_whitespace_in_stored_roll_number(self):
+        record = {"roll_number": " CS-01 ", "name": "Asha"}
+        self.assertEqual(find_student([record], "cs-01"), record)
+
     def test_returns_none_when_record_does_not_exist(self):
         self.assertIsNone(find_student(self.records, "CS-99"))
 
